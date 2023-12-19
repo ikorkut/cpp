@@ -2,12 +2,12 @@
 
 int main( void ) {
 
-    std::string in;
+    std::string input;
     Harl        harl;
 
         std::cout << "Enter a level: ";
-        std::cin >> in;
-        harl.complain(in);
+        std::cin >> input;
+        harl.complain(input);
 
     return 0;
 }

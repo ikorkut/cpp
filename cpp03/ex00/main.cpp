@@ -1,14 +1,17 @@
 #include "ClapTrap.hpp"
 
-int main() {
-	ClapTrap *a = new ClapTrap("42");
-	ClapTrap *b = new ClapTrap("42");
-	b = a;
-	a->attack("1337");
-	a->takeDamage(5);
-	a->beRepaired(10);
-	b->attack("1337");
-	b->takeDamage(5);
-	b->beRepaired(10);
-	return 0;
+int main()
+{
+    ClapTrap clapTrap_1("Manny");
+    ClapTrap clapTrap_2;
+    clapTrap_1.attack("Diego");
+    clapTrap_1.takeDamage(2);
+    clapTrap_2.attack("Diego");
+    clapTrap_1.beRepaired(1);
+    clapTrap_1.takeDamage(8);
+    clapTrap_2.takeDamage(2);
+    clapTrap_1.attack("Other Tigers");
+    clapTrap_1.takeDamage(5);
+    clapTrap_1.attack("Diego");
+    return(0);
 }

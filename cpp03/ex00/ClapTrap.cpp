@@ -1,57 +1,61 @@
 #include "ClapTrap.hpp"
 
-ClapTrap::ClapTrap() : _name(""), _hitPoints(10), _energyPoints(10), _attackDamage(0){
-	 std::cout << "Default constructor called" << std::endl;
+ClapTrap::ClapTrap():name("Ellie"), hit_points(10), energy_points(10), attack_damage(0)
+{
+    std::cout << "Default ClapTrap " << this->name << " is alive" << std::endl;
 }
 
-ClapTrap::ClapTrap(std::string name): _name(name), _hitPoints(10), _energyPoints(10), _attackDamage(0){
-    std::cout << "Parametrized constructor called" << std::endl;
+ClapTrap::ClapTrap(std::string name): name(name), hit_points(10), energy_points(10), attack_damage(0)
+{
+    std::cout << "ClapTrap " << this->name << " is alive" << std::endl;
 }
 
-ClapTrap::ClapTrap(const ClapTrap& other) {
-	 std::cout << "Copy constructor called" << std::endl;
-	*this = other;
+ClapTrap::ClapTrap(const ClapTrap& other) 
+{
+     std::cout << "Copy constructor called" << std::endl;    
+    *this = other;
 }
 
-ClapTrap::~ClapTrap() {	std::cout << "Destructor called" << std::endl;}
+ClapTrap::~ClapTrap(){std::cout << "ClapTrap "  << this->name << " destroyed" << std::endl;}
 
 ClapTrap& ClapTrap::operator=(const ClapTrap& other) {
-	std::cout << "Copy assignment operator called" << std::endl;
+    std::cout << "Copy assignment operator called" << std::endl;
 	if(this != &other) {
-	this->_name = other._name;
-	this->_hitPoints = other._hitPoints;
-	this->_energyPoints = other._energyPoints;
-	this->_attackDamage = other._attackDamage;
+	this->name = other.name;
+	this->hit_points = other.hit_points;
+	this->energy_points = other.energy_points;
+	this->attack_damage = other.attack_damage;
 	}
 	return *this;
 }
 
-void ClapTrap::attack(const std::string &target) {
-	if (this->_hitPoints <= 0 || this->_energyPoints <= 0) {
-		std::cout << this->_name << " died" << std::endl;
+void ClapTrap::attack(const std::string& target)
+{
+    if (this->hit_points <= 0 || this->energy_points <= 0) {
+		std::cout << "ClapTrap " << this->name << " has no hit points or energy points left." << std::endl;
 		return;
 	}
-	this->_energyPoints -= 1;
-	std::cout << "ClapTrap " << this->_name << " attack " << target << ", causing " << this->_attackDamage << " points of damage" << std::endl;
+	this->energy_points--;
+	std::cout << "ClapTrap " << this->name << " attack " << target << ", causing " << this->attack_damage << " points of damage" << std::endl;
 }
 
-void ClapTrap::takeDamage(unsigned int amount) {
-	if (this->_hitPoints <= 0 || this->_energyPoints <= 0) {
-		std::cout << this->_name << " died" << std::endl;
+void ClapTrap::takeDamage(unsigned int amount)
+{
+    if (this->hit_points <= 0 || this->energy_points <= 0) {
+		std::cout << "ClapTrap " << this->name << " has no hit points or energy points left." << std::endl;
 		return;
 	}
-	std::cout << this->_name << " ClapTrap has taken " << amount << " points of damage" << std::endl;
-	this->_hitPoints -= amount;
-	if (this->_hitPoints <= 0)
-		std::cout << this->_name << " died" << std::endl;
+    std::cout << "ClapTrap "<< this->name << " has taken " << amount << " points of damage" << std::endl;
+	this->hit_points -= amount;
 }
 
-void ClapTrap::beRepaired(unsigned int amount) {
-	if (this->_hitPoints <= 0 || this->_energyPoints <= 0) {
-		std::cout << this->_name << " died" << std::endl;
+void ClapTrap::beRepaired(unsigned int amount)
+{
+     if (this->hit_points <= 0 || this->energy_points <= 0) {
+		std::cout << "ClapTrap " << this->name << " has no hit points or energy points left." << std::endl;
 		return;
 	}
-	this->_hitPoints += amount;
-	this->_energyPoints -= 1;
-	std::cout << this->_name << " ClapTrap has repaired " << amount << " hit points" << std::endl;
+    this->hit_points += amount;
+	this->energy_points--;
+	std::cout << "ClapTrap " << this->name << " has repaired " << amount << " hit points" << std::endl;
 }

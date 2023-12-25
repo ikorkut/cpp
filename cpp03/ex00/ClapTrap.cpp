@@ -2,7 +2,7 @@
 
 ClapTrap::ClapTrap():name("Ellie"), hit_points(10), energy_points(10), attack_damage(0)
 {
-    std::cout << "Default ClapTrap " << this->name << " is alive" << std::endl;
+    std::cout << "Default ClapTrap is alive" << std::endl;
 }
 
 ClapTrap::ClapTrap(std::string name): name(name), hit_points(10), energy_points(10), attack_damage(0)
